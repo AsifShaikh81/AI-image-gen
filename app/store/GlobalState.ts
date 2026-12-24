@@ -101,7 +101,9 @@ import { create } from 'zustand'
       // console.log("prompt",state.prompt)
       // console.log("image",state.image)
 
-    const finalPrompt = `
+      const hasMask = !!state.Mask
+
+    const finalPrompt =hasMask? `
         TASK: Professional Image In-painting / Generative Fill.
         ROLE: Expert Photo Retoucher.
 
@@ -119,7 +121,8 @@ import { create } from 'zustand'
          2. IF CHANGING/REPLACING: If the user asks to add or change something, generate the new object strictly within the white mask, matching the scene's lighting and perspective.
          3. SEAMLESS INTEGRATION: The new content generated inside the white masked area must perfectly match the surrounding environment's perspective, lighting direction, shadows, and color grading.
          4. TEXTURE MATCHING: Replicate the exact film grain, noise level, and sharpness of the original photo to prevent a "pasted-on" look. The transition at the mask boundary must be invisible.
-         5. STRICT ISOLATION: Do not modify any pixels outside the designated white masked area under any circumstances`;
+         5. STRICT ISOLATION: Do not modify any pixels outside the designated white masked area under any circumstances`
+            : state.prompt
 
       try {
         const response = await fetch('/api/geminieditImage',{
@@ -131,7 +134,7 @@ import { create } from 'zustand'
           prompt:finalPrompt,
           imageBase64:state.image,
           userFiles:state.userFiles,
-          maskBase64:state.Mask 
+          maskBase64:hasMask ? state.Mask : undefined
         })
 
       }
@@ -157,7 +160,8 @@ import { create } from 'zustand'
         {image:data.result, 
           history:cloneHistorty, 
           historyIndex:state.history.length,
-          isLoading:false
+          isLoading:false,
+            Mask: null
         }))
     }
         
@@ -228,7 +232,7 @@ import { create } from 'zustand'
     },
    backgroundRemover:async(imageR:string)=>{
     const state = get()
-    const finalPrompt = `Remove the background from the image, keeping only the main subject. The output should be a transparent PNG with the subject isolated.`
+    const finalPrompt = `${prompt}. Remove the background from the image, keeping only the main subject. The output should be a transparent PNG with the subject isolated.`
     set(
       {
         isLoading:true
@@ -240,15 +244,15 @@ import { create } from 'zustand'
       return
      }
      try {
-        const response = await fetch('/api/removeBackground',{
+        const response = await fetch('/api/geminieditImage',{
         method:'POST',
         headers:{
           'content-type':'application/json'
         },
         body:JSON.stringify({
-          prompt:state.prompt,
+          prompt:finalPrompt,
           imageBase64:imageR,
-          finalPrompt:finalPrompt
+          // finalPrompt:finalPrompt
           
         })
 

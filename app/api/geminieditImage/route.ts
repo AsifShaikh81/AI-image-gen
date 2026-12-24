@@ -30,6 +30,7 @@ export async function POST(req: NextRequest) {
 
      //remix image 
      const imageUrls:string[] = [imageBase64]
+     if (maskBase64) imageUrls.push(maskBase64)
     if (
       userFiles &&
       Array.isArray(userFiles) &&
@@ -54,8 +55,8 @@ export async function POST(req: NextRequest) {
     // gemini  model - nano banana 2 
     const result = await fal.subscribe("fal-ai/nano-banana-2/edit", {
       input: {
-        prompt:`${prompt}. The second reference image shows a mask where WHITE/highlighted areas indicate exactly where to apply this edit — everything outside that marked area must remain completely unchanged`, 
-        image_urls:[...imageUrls,maskBase64],
+        prompt, 
+        image_urls:imageUrls,
         resolution: '0.5K',
         aspect_ratio: aspectRatio,
         

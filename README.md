@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Features
+- Tools -select, brush , pan ,erase
+- Ai editing options - bg remover , ai refreshment(not working)
+- Ai filters -  toonify, ghibli , cyberpunk , oil painting
+- Ai image expansion - 1:1, 16:9, 4:3, 3:2. 21:9. 9:16, 4:5, 2:3
 
-## Getting Started
+## Why One Model?
 
-First, run the development server:
+I started this project with **FLUX.1-Kontext-dev** because it was available on a free tier. While building, I found it had no support for image expansion. I considered adding separate models for individual features (for example, rembg for background removal), but chaining several models would have made the app slower and more complex to maintain.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+So I consolidated everything onto a single model, **Nano Banana 2**, served through fal.ai. One model now handles:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- AI editing and background removal
+- Style filters (Toonify, Ghibli, Cyberpunk, Oil Painting)
+- Image expansion across 8 aspect ratios
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Trade-off:** relying on one model keeps the architecture simple and the integration consistent, but it means every feature shares the same latency profile and provider. In my testing, edits took about 14 seconds on average (11 runs in dev mode).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

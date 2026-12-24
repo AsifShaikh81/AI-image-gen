@@ -88,7 +88,7 @@ export const LeftSidebar = () => {
                 onValueChange={(value)=>{
                   setBrushSize(value[0])
                 }}
-                className="py-2 [&>.relative>.absolute]:bg-[#7c3aed] **:[[role=slider]]:border-[#7c3aed] **:[[role=slider]]:bg-zinc-950 **:[[role=slider]]:ring-offset-zinc-950 **:[[role=slider]]:focus-visible:ring-yellow-500"
+                className="py-2 [&>.relative>.absolute]:bg-[#7c3aed] **:[[role=slider]]:border-[#7c3aed] **:[[role=slider]]:bg-zinc-950 **:[[role=slider]]:ring-offset-zinc-950 **:[[role=slider]]:focus-visible:ring-[#7c3aed]"
               />
             </div>
           </div>
